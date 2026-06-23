@@ -1,0 +1,137 @@
+
+Node.js Machine Test - Task List
+General Requirements
+Use Node.js + Express + MySQL.
+
+
+Use Raw SQL Queries (no ORM allowed).
+
+
+Follow proper MVC project structure.
+
+
+
+
+
+Use Joi for input validation.
+
+
+Use Multer for image uploads.
+
+
+Use JWT for authentication.
+
+
+Use async/await and proper error handling.
+
+
+
+Tasks
+1️⃣ User Module
+Create user registration (username, email, password, profile image upload via Multer).
+
+
+Create user login with JWT token generation.
+
+
+Store hashed passwords (use bcrypt/argon2).
+
+
+
+2️⃣ Event Module
+Create Event (title, description, location, start date, end date, tags, event image upload via Multer).
+
+
+While creating event:
+
+
+Insert new tags if not already present.
+
+
+Reuse existing tags if already created.
+	
+Use transactions wherever needed to handle multiple inserts.
+
+
+
+3️⃣ Event Listing API
+Build event listing with the following filters:
+
+
+Filter by location.
+
+
+Filter by start date range (from - to).
+
+
+Filter by tags.
+
+
+Search by event title (partial match).
+
+
+Add pagination (limit, offset).
+
+
+Sort by start date (ascending).
+
+
+
+4️⃣ Event Detail API
+Fetch complete event details including:
+
+
+Basic event info.
+
+
+Tags associated with the event.
+
+
+Created by user info.
+
+
+
+5️⃣ Update Event API
+Update all event fields.
+
+
+Allow adding/removing tags.
+
+
+Handle image-re-upload via Multer.
+
+
+
+6️⃣ Delete Event API
+Delete event and remove all related tag mappings.
+
+
+
+7️⃣ User Profile API
+Get user profile (details + uploaded profile image URL).
+
+
+
+8️⃣ Dashboard Statistics API
+Return:
+
+
+Total number of events.
+
+
+Total number of users.
+
+
+Total events by location.
+
+
+
+9️⃣ Validation
+Use Joi to validate all request inputs.
+
+
+
+10️⃣ Authentication & Authorization
+Use JWT to protect all event-related APIs (only logged-in users can create/update/delete events).
+
+
