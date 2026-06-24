@@ -1,0 +1,388 @@
+{
+  "info": {
+    "_postman_id": "1088f0df-f05a-43c1-83c2-5d1f1c6c7580",
+    "name": "testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "34675431"
+  },
+  "item": [
+    {
+      "name": "register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "username",
+              "value": "yash",
+              "type": "text",
+              "uuid": "9c7d80df-66ff-4662-8827-10191b26def0"
+            },
+            {
+              "key": "email",
+              "value": "yash@gmail.com",
+              "type": "text",
+              "uuid": "9edee917-4b6e-4a7c-80dc-c7d0cd90944e"
+            },
+            {
+              "key": "password",
+              "value": "yash@123",
+              "type": "text",
+              "uuid": "78ce6aa9-74fc-4df7-b1f5-386e2c52b676"
+            },
+            {
+              "key": "profile_image",
+              "type": "file",
+              "uuid": "a913feac-6b23-46a2-9fb9-911bf8aa7814",
+              "src": "/C:/Users/Admin/Downloads/1781442540476.jfif"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/users/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"yash@gmail.com\",\r\n    \"password\": \"yash@123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/users/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create event",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{supabase_service_role_api_key_033y}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "concert event",
+              "type": "text",
+              "uuid": "a0368788-4170-46d2-8854-7522c754fcbe"
+            },
+            {
+              "key": "description",
+              "value": "honey singh concert",
+              "type": "text",
+              "uuid": "6f68b2de-ad57-4703-98c1-fec56da7d115"
+            },
+            {
+              "key": "location",
+              "value": "mumbai",
+              "type": "text",
+              "uuid": "9179f429-3a70-403b-81c3-5d105cdb0627"
+            },
+            {
+              "key": "start_date",
+              "value": "2026-07-15",
+              "type": "text",
+              "uuid": "a04c7936-32ac-4aaa-924a-a32133063bc0"
+            },
+            {
+              "key": "end_date",
+              "value": "2026-07-16",
+              "type": "text",
+              "uuid": "3a3cc070-34c1-4bb8-9335-e53d3bffa653"
+            },
+            {
+              "key": "tags",
+              "value": "[\"music\",\"concert\",\"festival\"]",
+              "type": "text",
+              "uuid": "46e7061e-46e0-46a6-ad87-cb42ee47b59c"
+            },
+            {
+              "key": "event_image",
+              "type": "file",
+              "uuid": "2c1d69ff-6f21-47ec-b0cf-1537ac4abd58",
+              "src": "/C:/Users/Admin/Downloads/Honey_Singh_concert_(12168693674).jpg"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/events",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "events"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All events",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/events?search=coding",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "events"
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "coding"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get event by id",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/events/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "events",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Event",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{supabase_service_role_api_key_033y}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Hackethon 2026",
+              "type": "text",
+              "uuid": "ce72058f-b9b4-40bc-96c0-892bcb22f4ab"
+            },
+            {
+              "key": "location",
+              "value": "Pune",
+              "type": "text",
+              "uuid": "6f2ab36b-6ba5-4193-b775-75da41783be9"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/events/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "events",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete event",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{supabase_service_role_api_key_033y}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Hackethon 2026",
+              "type": "text",
+              "uuid": "ce72058f-b9b4-40bc-96c0-892bcb22f4ab"
+            },
+            {
+              "key": "location",
+              "value": "Pune",
+              "type": "text",
+              "uuid": "6f2ab36b-6ba5-4193-b775-75da41783be9"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/events/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "events",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get user profile",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_033y}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/users/profile",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users",
+            "profile"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "dashboard stats",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{supabase_service_role_api_key_033y}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/dashboard/stats",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "dashboard",
+            "stats"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "supabase_service_role_api_key_033y",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_033y",
+      "secret": true
+    }
+  ]
+}
